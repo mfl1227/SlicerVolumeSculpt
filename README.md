@@ -4,6 +4,20 @@ Draw a lasso directly on a 3D volume rendering in [3D Slicer](https://www.slicer
 
 [中文说明](README_CN.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE.txt) · Contributor **mfl1227**
 
+![A stepped lasso on a head CT and the rotated volume after removing the selected region](Docs/HeadSteps.png)
+
+### Cut along a freehand path
+
+The left panel shows the stroke on a volume rendering. The yellow trace and straight cyan edge enclose the region to remove. The right panel shows the **same preview after the cut and a camera rotation**. The wave and side opening below use different strokes on the same head CT.
+
+| Curved cut | Side opening |
+|---|---|
+| [![Wave-shaped cut](Docs/HeadWave.png)](Docs/HeadWave.png) | [![An asymmetric opening in the head rendering](Docs/HeadNotch.png)](Docs/HeadNotch.png) |
+
+These are actual Slicer captures from a display copy of **CTBrain** in the public [CT-MR Brain sample](https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/6a5b6caccb76576a863beb095e3bfb910c50ca78f4c9bf043aa42f976cfa53d1). For display we kept the largest connected region above −350, smoothed within slices and linearly interpolated the slice spacing from 2.528 to 0.506 mm. Interpolation does not add acquired detail. A custom color and opacity mapping distinguishes bone and soft tissue. The data preparation and camera movements are separate from the lasso operation. No scan files are included.
+
+### Remove part of the rib cage
+
 ![Remove inside on CTChest. The yellow path and cyan closing edge define the cut on the left. The rotated preview on the right reveals the depth of the cut.](Docs/Remove.png)
 
 ## Try it with CTChest
@@ -39,6 +53,6 @@ Open the result in **Segment Editor** to inspect, edit and save it. Export **bef
 
 Redraw a stroke if the view resizes. After switching to a slice-only layout, return to 3D and enable Sculpt mode again. Nonlinear parent transforms are unsupported. Full-range 8- or 16-bit inputs need additional preview memory. Inputs without a safe hidden value are rejected. The VTK overlay fallback may be slower than the Qt overlay.
 
-All gallery views are real Slicer captures of [CTChest](https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/4507b664690840abb6cb9af2d919377ffc4ef75b167cb6fd0f747befdb12e38e) from [SlicerTestingData](https://github.com/Slicer/SlicerTestingData). In both opening comparisons, the camera moves 20° horizontally and 6° upward after the cut to show its depth. The full interface screenshots keep the camera fixed for a direct comparison. Each mode was demonstrated separately. The segment is shown in teal. We also tested [CTACardio](https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/3b0d4eb1a7d8ebb0c5a89cc0504640f76a030b4e869e33ff34c564c3d3b88ad2). No source scans are bundled.
+The chest views are real Slicer captures of [CTChest](https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/4507b664690840abb6cb9af2d919377ffc4ef75b167cb6fd0f747befdb12e38e) from [SlicerTestingData](https://github.com/Slicer/SlicerTestingData). In both chest comparisons, the camera moves 20° horizontally and 6° upward after the cut to show its depth. The full interface screenshots keep the camera fixed for a direct comparison. Each mode was demonstrated separately. The segment is shown in teal. We also tested [CTACardio](https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/3b0d4eb1a7d8ebb0c5a89cc0504640f76a030b4e869e33ff34c564c3d3b88ad2). No source scans are bundled.
 
 For research and education. This software has not been validated for clinical decision-making.

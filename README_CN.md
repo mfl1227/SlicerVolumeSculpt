@@ -4,6 +4,20 @@
 
 [English](README.md) · [更新记录](CHANGELOG.md) · [MIT 许可](LICENSE.txt) · 贡献者 **mfl1227**
 
+![直接在头部 CT 体渲染上画阶梯形套索，右图旋转后可见不同深度的切面](Docs/HeadSteps.png)
+
+### 在头部体渲染上剪出不规则切面
+
+左图的黄色轨迹和青色闭合边围成要移除的区域。右图是同一份预览剪切后旋转相机的效果。下面两例在同一头部 CT 上分别画出起伏曲线和偏侧缺口。
+
+| 波浪形切面 | 偏侧弧形缺口 |
+|---|---|
+| [![起伏曲线形成的切面](Docs/HeadWave.png)](Docs/HeadWave.png) | [![偏侧打开的三维缺口](Docs/HeadNotch.png)](Docs/HeadNotch.png) |
+
+头部图使用 Slicer 公开样例 [CT-MR Brain 的 CTBrain](https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/6a5b6caccb76576a863beb095e3bfb910c50ca78f4c9bf043aa42f976cfa53d1) 实机拍摄。展示副本保留强度大于 −350 的最大连通区域，在切片内平滑，将层间距从 2.528 毫米线性插值到约 0.506 毫米，并用自定义颜色和不透明度区分骨与软组织。插值不增加原始扫描细节。预处理与相机旋转属于演示设置，实际裁剪由插件完成。
+
+### 移除部分肋骨
+
 ![左图在体渲染上画出套索，右图旋转三维视角展示切面深度](Docs/Remove.png)
 
 ## 用 CTChest 体验裁剪
@@ -39,6 +53,6 @@
 
 绘制中若视图尺寸改变，请重画当前笔。切到纯切片布局后，回到三维布局并重新开启 Sculpt mode。不支持非线性父变换。满量程 8 位和 16 位输入会增加预览内存需求。无法安全隐藏体素时，插件会拒绝初始化。备用 VTK 叠加绘制可能比 Qt 慢。
 
-展示图全部取自 [SlicerTestingData](https://github.com/Slicer/SlicerTestingData) 公开样例 [CTChest](https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/4507b664690840abb6cb9af2d919377ffc4ef75b167cb6fd0f747befdb12e38e) 的 Slicer 实机画面。两种模式分别演示。前两张对照图的右侧均在松手后将相机水平旋转 20°、上仰 6°，展示剪切深度。下方两张完整界面截图保留相同视角，便于核对套索和切口。导出图中的分割设为青绿色。另用公开样例 [CTACardio](https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/3b0d4eb1a7d8ebb0c5a89cc0504640f76a030b4e869e33ff34c564c3d3b88ad2) 验证了操作。仓库不含原始影像。
+胸部展示图取自 [SlicerTestingData](https://github.com/Slicer/SlicerTestingData) 公开样例 [CTChest](https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/4507b664690840abb6cb9af2d919377ffc4ef75b167cb6fd0f747befdb12e38e) 的 Slicer 实机画面。两种模式分别演示。两张胸部对照图的右侧均在松手后将相机水平旋转 20°、上仰 6°，展示剪切深度。下方两张完整界面截图保留相同视角，便于核对套索和切口。导出图中的分割设为青绿色。另用公开样例 [CTACardio](https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/3b0d4eb1a7d8ebb0c5a89cc0504640f76a030b4e869e33ff34c564c3d3b88ad2) 验证了操作。仓库不含原始影像。
 
 本工具用于科研和教学，尚未针对临床决策进行验证。

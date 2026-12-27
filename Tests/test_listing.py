@@ -11,7 +11,7 @@ assert meta["STATUS"] == "1.1.0-rc.2"
 prefix = "https://raw.githubusercontent.com/mfl1227/SlicerVolumeSculpt/main/"
 assert meta["ICONURL"] == prefix + "VolumeSculpt/Resources/Icons/VolumeSculpt.png"
 shots = meta["SCREENSHOTURLS"].split()
-assert shots == [prefix + "Docs/" + name + ".png" for name in ("Remove", "Direct", "Lasso", "Keep", "Segment")]
+assert shots == [prefix + "Docs/" + name + ".png" for name in ("HeadSteps", "HeadWave", "HeadNotch", "Remove", "Direct", "Lasso", "Keep", "Segment")]
 for url in [meta["ICONURL"], *shots]:
     data = (root / url[len(prefix):]).read_bytes()
     assert data.startswith(b"\x89PNG\r\n\x1a\n")
@@ -25,7 +25,7 @@ for url in [meta["ICONURL"], *shots]:
     assert pos == len(data)
 for filename in ("README.md", "README_CN.md"):
     doc = (root / filename).read_text()
-    for term in ("mfl1227", "MIT", "CTACardio", "CTChest", "Docs/Direct.png", "Docs/Remove.png", "Docs/Lasso.png", "Docs/Keep.png", "Docs/Segment.png"):
+    for term in ("mfl1227", "MIT", "CTACardio", "CTChest", "CTBrain", "Docs/HeadSteps.png", "Docs/HeadWave.png", "Docs/HeadNotch.png", "Docs/Direct.png", "Docs/Remove.png", "Docs/Lasso.png", "Docs/Keep.png", "Docs/Segment.png"):
         assert term in doc, (filename, term)
     assert "34627-macosx" not in doc
 print("Listing checks passed")
