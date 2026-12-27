@@ -8,11 +8,11 @@ Draw a lasso directly on a 3D volume rendering in [3D Slicer](https://www.slicer
 
 ### Cut along a freehand path
 
-The left panel shows the stroke on a volume rendering. The yellow trace and straight cyan edge enclose the region to remove. The right panel shows the **same preview after the cut and a camera rotation**. The wave and side opening below use different strokes on the same head CT.
+The left panel shows the stroke on a volume rendering. The yellow trace and straight cyan edge enclose the region to remove. The right panel shows the **same preview after the cut and a camera rotation**. The side opening and wave below use different strokes on the same head CT.
 
-| Curved cut | Side opening |
+| Side opening | Curved cut |
 |---|---|
-| [![Wave-shaped cut](Docs/HeadWave.png)](Docs/HeadWave.png) | [![An asymmetric opening in the head rendering](Docs/HeadNotch.png)](Docs/HeadNotch.png) |
+| [![An asymmetric opening in the head rendering](Docs/HeadNotch.png)](Docs/HeadNotch.png) | [![Wave-shaped cut](Docs/HeadWave.png)](Docs/HeadWave.png) |
 
 These are actual Slicer captures from a display copy of **CTBrain** in the public [CT-MR Brain sample](https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/6a5b6caccb76576a863beb095e3bfb910c50ca78f4c9bf043aa42f976cfa53d1). For display we kept the largest connected region above −350, smoothed within slices and linearly interpolated the slice spacing from 2.528 to 0.506 mm. Interpolation does not add acquired detail. A custom color and opacity mapping distinguishes bone and soft tissue. The data preparation and camera movements are separate from the lasso operation. No scan files are included.
 

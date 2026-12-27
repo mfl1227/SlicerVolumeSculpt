@@ -8,11 +8,11 @@
 
 ### 在头部体渲染上剪出不规则切面
 
-左图的黄色轨迹和青色闭合边围成要移除的区域。右图是同一份预览剪切后旋转相机的效果。下面两例在同一头部 CT 上分别画出起伏曲线和偏侧缺口。
+左图的黄色轨迹和青色闭合边围成要移除的区域。右图是同一份预览剪切后旋转相机的效果。下面两例在同一头部 CT 上分别画出偏侧缺口和起伏曲线。
 
-| 波浪形切面 | 偏侧弧形缺口 |
+| 偏侧弧形缺口 | 波浪形切面 |
 |---|---|
-| [![起伏曲线形成的切面](Docs/HeadWave.png)](Docs/HeadWave.png) | [![偏侧打开的三维缺口](Docs/HeadNotch.png)](Docs/HeadNotch.png) |
+| [![偏侧打开的三维缺口](Docs/HeadNotch.png)](Docs/HeadNotch.png) | [![起伏曲线形成的切面](Docs/HeadWave.png)](Docs/HeadWave.png) |
 
 头部图使用 Slicer 公开样例 [CT-MR Brain 的 CTBrain](https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/6a5b6caccb76576a863beb095e3bfb910c50ca78f4c9bf043aa42f976cfa53d1) 实机拍摄。展示副本保留强度大于 −350 的最大连通区域，在切片内平滑，将层间距从 2.528 毫米线性插值到约 0.506 毫米，并用自定义颜色和不透明度区分骨与软组织。插值不增加原始扫描细节。预处理与相机旋转属于演示设置，实际裁剪由插件完成。
 
