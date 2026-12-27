@@ -4,7 +4,7 @@
 
 [English](README.md) · [更新记录](CHANGELOG.md) · [MIT 许可](LICENSE.txt) · 贡献者 **mfl1227**
 
-![左图在体渲染上画出套索，右图为同一视角松手后的实际裁剪结果](Docs/Remove.png)
+![左图在体渲染上画出套索，右图旋转三维视角展示切面深度](Docs/Remove.png)
 
 ## 用 CTChest 体验裁剪
 
@@ -39,6 +39,6 @@
 
 绘制中若视图尺寸改变，请重画当前笔。切到纯切片布局后，回到三维布局并重新开启 Sculpt mode。不支持非线性父变换。满量程 8 位和 16 位输入会增加预览内存需求。无法安全隐藏体素时，插件会拒绝初始化。备用 VTK 叠加绘制可能比 Qt 慢。
 
-展示图全部取自 [SlicerTestingData](https://github.com/Slicer/SlicerTestingData) 公开样例 [CTChest](https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/4507b664690840abb6cb9af2d919377ffc4ef75b167cb6fd0f747befdb12e38e) 的 Slicer 实机画面。两种模式分别演示，每组裁剪前后的视角和缩放相同。导出图中的分割设为青绿色。另用公开样例 [CTACardio](https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/3b0d4eb1a7d8ebb0c5a89cc0504640f76a030b4e869e33ff34c564c3d3b88ad2) 验证了操作。仓库不含原始影像。
+展示图全部取自 [SlicerTestingData](https://github.com/Slicer/SlicerTestingData) 公开样例 [CTChest](https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/4507b664690840abb6cb9af2d919377ffc4ef75b167cb6fd0f747befdb12e38e) 的 Slicer 实机画面。两种模式分别演示。前两张对照图的右侧均在松手后将相机水平旋转 20°、上仰 6°，展示剪切深度。下方两张完整界面截图保留相同视角，便于核对套索和切口。导出图中的分割设为青绿色。另用公开样例 [CTACardio](https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/3b0d4eb1a7d8ebb0c5a89cc0504640f76a030b4e869e33ff34c564c3d3b88ad2) 验证了操作。仓库不含原始影像。
 
 本工具用于科研和教学，尚未针对临床决策进行验证。
